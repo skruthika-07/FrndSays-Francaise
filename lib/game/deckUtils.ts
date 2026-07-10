@@ -81,7 +81,7 @@ export function getCardIdentifier(deck: GameDeck, card: any): string {
 
 export function shuffleDeckOptions(deck: GameDeck): GameDeck {
   // Shuffle the ORDER of cards for every deck type.
-  const orderedCards = shuffleArray(deck.cards);
+  const orderedCards = shuffleArray(deck.cards as (FalseFriendCard | NaturalCard | IdiomCard | WouldSayCard | ContextCard)[]);
 
   const cards = orderedCards.map((card: any) => {
     const originalOptions = (card.options ?? []) as string[];
